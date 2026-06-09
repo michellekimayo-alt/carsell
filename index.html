@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emmanuel's Cars • Premium Vehicles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+        
+        :root {
+            --primary: #0ea5e9;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://picsum.photos/id/1015/1920/1080') center/cover;
+        }
+
+        .car-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .car-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #0ea5e9;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .logo-container {
+            filter: brightness(1.1) contrast(1.2);
+        }
+    </style>
+</head>
+<body class="tail-container bg-zinc-950 text-white">
+    <!-- NAVBAR -->
+    <nav class="bg-black/90 backdrop-blur-lg border-b border-zinc-800 fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-10 h-10 bg-sky-500 rounded-2xl flex items-center justify-center text-2xl font-bold logo-font shadow-lg shadow-sky-500/50">
+                    E
+                </div>
+                <div>
+                    <span class="logo-font text-3xl font-semibold tracking-tighter">EMMANUEL'S</span>
+                    <span class="text-sky-400 font-medium tracking-widest text-sm block -mt-1">CARS</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                <a href="#home" onclick="navigateTo('home')" class="nav-link text-zinc-300 hover:text-white transition-colors">HOME</a>
+                <a href="#used" onclick="navigateTo('used')" class="nav-link text-zinc-300 hover:text-white transition-colors">USED CARS</a>
+                <a href="#imported" onclick="navigateTo('imported')" class="nav-link text-zinc-300 hover:text-white transition-colors">IMPORTED</a>
+                <a href="#new" onclick="navigateTo('new')" class="nav-link text-zinc-300 hover:text-white transition-colors">NEW CARS</a>
+            </div>
+
+            <div class="flex items-center gap-x-4">
+                <button onclick="toggleSearch()" 
+                        class="w-10 h-10 flex items-center justify-center rounded-2xl hover:bg-zinc-900 transition-colors">
+                    <i class="fa-solid fa-magnifying-glass text-xl"></i>
+                </button>
+                <button onclick="contactWhatsApp()" 
+                        class="px-6 py-3 bg-white text-black font-semibold rounded-2xl hover:bg-sky-400 hover:text-white transition-all flex items-center gap-x-2">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>CONTACT</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero-bg h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-x-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-3xl mb-6 border border-white/20">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    <span class="text-sm font-medium tracking-widest">PREMIUM VEHICLES IN KENYA</span>
+                </div>
+                
+                <h1 class="text-7xl font-bold leading-none tracking-tighter logo-font mb-6">
+                    DRIVE YOUR<br> <span class="text-sky-400">DREAM CAR</span>
+                </h1>
+                
+                <p class="text-xl text-zinc-400 mb-10">
+                    Discover premium used, imported, and brand new vehicles. 
+                    Quality you can trust.
+                </p>
+                
+                <div class="flex items-center gap-x-4">
+                    <button onclick="navigateTo('new')" 
+                            class="px-8 py-4 bg-sky-500 hover:bg-sky-600 font-semibold rounded-3xl text-lg transition-all flex items-center gap-x-3">
+                        BROWSE NEW CARS
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button onclick="navigateTo('used')" 
+                            class="px-8 py-4 border border-white/30 hover:border-white/70 font-medium rounded-3xl text-lg transition-all">
+                        EXPLORE USED
+                    </button>
+                </div>
+                
+                <div class="mt-16 flex items-center gap-x-12 text-sm">
+                    <div>
+                        <div class="text-4xl font-semibold text-emerald-400">150+</div>
+                        <div class="text-zinc-400">Vehicles in stock</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-semibold text-emerald-400">98%</div>
+                        <div class="text-zinc-400">Customer satisfaction</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-semibold text-emerald-400">24/7</div>
+                        <div class="text-zinc-400">Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating car badges -->
+        <div class="absolute bottom-12 right-12 hidden lg:block">
+            <div class="bg-zinc-900/80 backdrop-blur-xl border border-white/10 p-6 rounded-3xl">
+                <div class="text-xs uppercase tracking-widest text-zinc-400 mb-4">Featured Brands</div>
+                <div class="flex gap-6">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg" class="h-8 opacity-75 hover:opacity-100 transition-all" alt="BMW">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Toyota.svg" class="h-8 opacity-75 hover:opacity-100 transition-all" alt="Toyota">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Mercedes-Benz_Logo.svg" class="h-8 opacity-75 hover:opacity-100 transition-all" alt="Mercedes">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED CARS -->
+    <section class="py-20 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="px-4 py-1.5 bg-sky-500/10 text-sky-400 text-sm font-medium rounded-3xl">JUST IN</span>
+                    <h2 class="text-5xl font-semibold logo-font tracking-tight mt-3">Featured Vehicles</h2>
+                </div>
+                <a href="#used" onclick="navigateTo('used')" class="flex items-center gap-x-2 text-sky-400 hover:text-sky-300">
+                    View all <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="featured-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- USED CARS -->
+    <section id="used" class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-5xl font-semibold logo-font tracking-tight">Used Cars</h2>
+                <div class="text-zinc-400">Reliable vehicles at great prices</div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="used-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPORTED CARS -->
+    <section id="imported" class="py-20 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-5xl font-semibold logo-font tracking-tight">Imported Cars</h2>
+                <div class="text-zinc-400">Premium international selection</div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="imported-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW CARS -->
+    <section id="new" class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-5xl font-semibold logo-font tracking-tight">New Cars</h2>
+                <div class="flex items-center gap-x-8">
+                    <div class="flex gap-x-8 text-sm">
+                        <div onclick="filterBrand(this)" class="brand-tab active px-5 py-2 cursor-pointer hover:bg-white/5 rounded-3xl transition-all" data-brand="all">ALL</div>
+                        <div onclick="filterBrand(this)" class="brand-tab px-5 py-2 cursor-pointer hover:bg-white/5 rounded-3xl transition-all" data-brand="toyota">TOYOTA</div>
+                        <div onclick="filterBrand(this)" class="brand-tab px-5 py-2 cursor-pointer hover:bg-white/5 rounded-3xl transition-all" data-brand="bmw">BMW</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="new-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- BRANDS -->
+    <section class="py-16 bg-zinc-950 border-t border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-10">
+                <h3 class="uppercase tracking-[3px] text-xs text-zinc-500">Official Partners</h3>
+            </div>
+            <div class="flex flex-wrap justify-center items-center gap-x-16 gap-y-10 opacity-75">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg" class="h-9" alt="BMW">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Toyota.svg" class="h-9" alt="Toyota">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Mercedes-Benz_Logo.svg" class="h-9" alt="Mercedes">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Nissan_2020_logo.svg/2560px-Nissan_2020_logo.svg.png" class="h-8" alt="Nissan">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Mazda_Logo.svg" class="h-8" alt="Mazda">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Volkswagen_Logo.svg/2560px-Volkswagen_Logo.svg.png" class="h-8" alt="VW">
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-16">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10">
+            <div>
+                <div class="flex items-center gap-x-3 mb-6">
+                    <div class="w-8 h-8 bg-sky-500 rounded-2xl flex items-center justify-center text-xl font-bold logo-font">E</div>
+                    <span class="logo-font text-3xl font-semibold tracking-tighter">EMMANUEL'S CARS</span>
+                </div>
+                <p class="text-zinc-400 text-sm leading-relaxed">
